@@ -1,0 +1,1 @@
+<span class="badge rounded-pill align-self-center px-3 py-2 {% if order.status == 'completed' %}bg-success{% elif order.status == 'cancelled' %}bg-danger{% elif order.status == 'processing' %}bg-primary{% else %}bg-warning text-dark{% endif %}">{{ order.get_status_display }}</span>

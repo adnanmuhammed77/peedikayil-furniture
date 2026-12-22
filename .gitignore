@@ -1,0 +1,11 @@
+.venv/
+backups/
+__pycache__/
+*.py[cod]
+*.sqlite3*
+media/
+.env
+venv/
+.local-secret
+.env.*
+*.log

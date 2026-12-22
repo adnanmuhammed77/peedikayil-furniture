@@ -1,0 +1,20 @@
+<aside class="offcanvas offcanvas-end" tabindex="-1" id="profilePanel" aria-labelledby="profileLabel">
+  <div class="offcanvas-header text-white p-4" style="background:#3b5d50">
+    <h2 class="h5 mb-0" id="profileLabel">My profile</h2>
+    <button class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+  </div>
+  <div class="offcanvas-body p-4 text-break">
+    <h3 class="h4 text-dark">{% firstof user.customer.name user.get_full_name user.username %}</h3>
+    <p>{{ user.email }}{% if user.customer.phone %}<br>{{ user.customer.phone }}{% endif %}</p>
+    <h4 class="h6 text-dark mt-5">Recent orders</h4>
+    {% for order in recent_orders %}
+      <a class="d-block py-3 border-bottom text-decoration-none" href="{% url 'profile' %}#order-{{ order.pk }}">
+        <div class="d-flex justify-content-between"><strong>Order #{{ order.pk }}</strong>{% include 'furni/status.html' %}</div>
+        <div>{{ order.created|date:"j M Y" }} &middot; ${{ order.total }}</div>
+        <div class="text-truncate">{% for item in order.items.all %}{{ item.product_name }} &times; {{ item.quantity }}{% if not forloop.last %}, {% endif %}{% endfor %}</div>
+      </a>
+    {% empty %}<p>No orders yet.</p>{% endfor %}
+    <a class="btn btn-primary w-100 my-4" href="{% url 'profile' %}">View all orders</a>
+    <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="bg-transparent border-0 text-danger">Sign out</button></form>
+  </div>
+</aside>

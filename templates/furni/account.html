@@ -1,0 +1,33 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if registering %}Create account{% else %}Sign in{% endif %} | Peedikayil Furniture</title>
+  <link rel="stylesheet" href="{% static 'store/account.css' %}">
+</head>
+<body>
+  <main>
+    <aside>
+      <a href="{% url 'home' %}">Peedikayil<span>.</span></a>
+      <img src="{% static 'furni/images/couch.png' %}" alt="">
+      <a href="{% url 'products' %}">&larr; Back to shop</a>
+    </aside>
+    <section>
+      <h1>{% if registering %}Create an account{% else %}Welcome back{% endif %}</h1>
+      <form method="post">
+        {% csrf_token %}
+        {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+        {{ form.as_div }}
+        <button>{% if registering %}Create account{% else %}Sign in{% endif %}</button>
+      </form>
+      {% if registering %}
+        <p>Already registered? <a href="{% url 'login' %}">Sign in</a></p>
+      {% else %}
+        <p>New to Peedikayil? <a href="{% url 'register' %}{% if next == '/checkout/' %}?checkout=1{% endif %}">Create an account</a></p>
+      {% endif %}
+    </section>
+  </main>
+</body>
+</html>

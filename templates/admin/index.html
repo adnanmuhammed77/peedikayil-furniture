@@ -1,0 +1,13 @@
+{% extends "admin/index.html" %}
+{% load store_stats %}
+{% block content %}
+  {% store_metrics request as metrics %}
+  {% if metrics %}
+  <section class="metrics" aria-label="Store totals">
+    {% for label, count, url in metrics %}
+      <a href="{{ url }}"><span>{{ label }}</span><strong>{{ count }}</strong></a>
+    {% endfor %}
+  </section>
+  {% endif %}
+  {{ block.super }}
+{% endblock %}

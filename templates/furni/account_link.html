@@ -1,0 +1,12 @@
+<li class="d-flex align-items-center">
+  {% if user.is_authenticated %}
+    {% firstof user.customer.name user.get_full_name user.username as display_name %}
+    <a class="d-flex align-items-center gap-2 text-decoration-none text-white" href="{% url 'profile' %}"
+       data-bs-toggle="offcanvas" data-bs-target="#profilePanel" aria-controls="profilePanel" title="My profile and orders">
+      <span class="rounded-circle bg-warning text-dark d-inline-flex justify-content-center align-items-center fw-bold" style="width:36px;height:36px" aria-hidden="true">{{ display_name|first|upper }}</span>
+      <span class="text-truncate d-none d-sm-inline" style="max-width:12ch">{{ display_name }}</span>
+    </a>
+  {% else %}
+    <a class="nav-link" href="{% url 'login' %}">Sign in</a>
+  {% endif %}
+</li>

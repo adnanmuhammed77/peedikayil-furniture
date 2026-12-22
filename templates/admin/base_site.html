@@ -1,0 +1,21 @@
+{% extends "admin/base_site.html" %}
+{% load static %}
+{% block responsive %}
+  {{ block.super }}
+  <link rel="stylesheet" href="{% static 'store/admin.css' %}">
+{% endblock %}
+{% block nav-global %}
+{% if user.is_staff and not is_popup %}
+<details class="mobile-menu">
+  <summary>Store menu</summary>
+  <div>
+    <a href="{% url 'admin:index' %}">Dashboard</a>
+    {% for app in available_apps %}
+      {% for model in app.models %}
+        {% if model.admin_url %}<a href="{{ model.admin_url }}">{{ model.name }}</a>{% endif %}
+      {% endfor %}
+    {% endfor %}
+  </div>
+</details>
+{% endif %}
+{% endblock %}
