@@ -6,6 +6,7 @@ A Django furniture storefront where customers can browse products, save a cart, 
 
 ## Shopping and order management
 
+- Search by product name, narrow results by category and sort by price. Share a filtered view by copying its URL.
 - Guests can build a cart before signing in. Their selections merge into their account cart when they sign in or register.
 - Checkout records delivery details, product names, quantities, and prices. Customers review the new total if a price changes before submission.
 - The profile panel shows recent purchases. The order history lists delivery details and the current status of each order.
@@ -27,7 +28,7 @@ py -3.13 -m venv .venv
 .\.venv\Scripts\python.exe manage.py runserver
 ~~~
 
-Open the [storefront](http://127.0.0.1:8000/) or [admin dashboard](http://127.0.0.1:8000/admin/). A fresh database starts empty. Add products through **Store → Products** and mark them visible to populate the shop.
+Open the [storefront](http://127.0.0.1:8000/) or [admin dashboard](http://127.0.0.1:8000/admin/). A fresh database starts empty. Add products through **Store → Products** and mark them visible to populate the shop. Assign categories to visible products to populate the category filter.
 
 ## Tests
 

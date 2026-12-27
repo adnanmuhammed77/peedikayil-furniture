@@ -145,3 +145,26 @@ class ProfileTests(TestCase):
             page = self.client.get(path)
             self.assertNotContains(page, "Walnut chair")
             self.assertNotContains(page, "Private delivery address")
+
+
+class ShopFilterTests(TestCase):
+    def setUp(self):
+        from .models import Category
+        chairs = Category.objects.create(name="Chairs")
+        self.oak = Product.objects.create(name="Oak chair", category=chairs, price=90)
+        self.pine = Product.objects.create(name="Pine chair", category=chairs, price=60)
+        Product.objects.create(name="Oak desk", price=110)
+        hidden = Category.objects.create(name="Unreleased")
+        Product.objects.create(name="Oak bench", category=hidden, price=75, visible=False)
+
+    def test_combined_filters_and_visibility(self):
+        response = self.client.get("/products/", {"q": " OAK ", "category": "Chairs"})
+        self.assertEqual(list(response.context["products"]), [self.oak])
+        self.assertNotContains(response, "Unreleased")
+        self.assertNotContains(self.client.get("/products/?q=oak"), "Oak bench")
+
+    def test_sort_and_empty_results(self):
+        for sort, expected in [("price", [self.pine, self.oak]), ("-price", [self.oak, self.pine])]:
+            page = self.client.get("/products/", {"sort": sort, "category": "Chairs"})
+            self.assertEqual(list(page.context["products"]), expected)
+        self.assertContains(self.client.get("/products/?q=sofa"), "No matching products")
